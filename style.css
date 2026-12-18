@@ -84,7 +84,7 @@ a:hover { color: var(--cream); }
 .link-more { font-weight: 800; color: var(--wood); }
 .kicker { font-size: 14px !important; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; color: var(--wood) !important; }
 
-.about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px 40px; }
+.about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px 40px; margin-top: 40px; }
 .contact-box { background: rgba(46, 81, 87, .45); border-radius: 12px; padding: 4px 22px 18px; align-self: start; }
 .contact-box .button { margin-top: 4px; }
 
