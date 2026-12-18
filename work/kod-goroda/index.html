@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>City Code. Blood on the Asphalt. New Orleans — MikkiDu</title>
+  <meta name="description" content="A 31-second vertical noir trailer for a browser detective game. I built the procedural New Orleans from OpenStreetMap outlines, wired DLSS into offline Karma renders and rendered it on a laptop: 2040 houses in frame, 19 days.">
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    :root { --film: #0b1517; --dim: rgba(216, 201, 164, .55); --red: #d83057; --red-t: #f0617f; --or: #ec8a57; --line: rgba(246, 226, 179, .14); }
+    html { scroll-padding-top: 118px; background: var(--film); }
+    body { background: var(--film); }
+    .k11 p { max-width: 62ch; }
+    .k11 figure { margin: 0; }
+    .k11 figcaption { font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--cream-dim); margin-top: 8px; }
+    .k11 img, .k11 video { display: block; width: 100%; height: auto; border-radius: 2px; }
+    .k11 figure > a { display: block; }
+    .k11 a:hover img { outline: 2px solid var(--wood); }
+    .cw, .site-header .wrap, footer.wrap { max-width: 1240px; }
+    .cw { margin: 0 auto; padding: 0 20px; }
+    .wk { background: var(--teal-deep); }
+    .site-header { background: rgba(11, 21, 23, .95); border-bottom-color: var(--line); }
+    .footer a { display: inline-block; padding: 6px 0; }
+    .head .crumbs a { position: relative; z-index: 1; display: inline-block; padding: 12px 0; margin: -12px 0; }
+    .brand { position: relative; } .brand::after { content: ""; position: absolute; inset: -4px 0; }
+
+    .toc { position: sticky; top: 61px; z-index: 9; background: var(--film); border-bottom: 1px solid var(--line); }
+    .toc ul { list-style: none; margin: 0 auto; padding: 8px 20px; max-width: 1240px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .toc li { margin: 0; flex: 0 0 auto; }
+    .toc a { display: flex; align-items: center; min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--teal-soft); font-size: 14px; font-weight: 800; color: var(--cream); text-decoration: none; white-space: nowrap; }
+    .toc a:hover { border-color: var(--or); color: var(--or); }
+    .toc a[aria-current="true"] { background: var(--or); border-color: var(--or); color: #000; }
+
+    .top { display: grid; grid-template-columns: minmax(0, 1fr) min(380px, calc((100vh - 210px) * .5625)); grid-template-areas: "head vid" "rest vid"; grid-template-rows: auto 1fr; gap: 0 48px; padding: 28px 0 48px; align-items: start; }
+    .head { grid-area: head; } .trailer { grid-area: vid; } .rest { grid-area: rest; }
+    .head .crumbs { margin: 0 0 14px; font-size: 14px; }
+    .top h1 { font-size: 96px; font-weight: 900; line-height: .92; letter-spacing: -.01em; margin: 0; }
+    .sub { margin: 14px 0 0; font-size: 14px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--cream-dim); }
+    .top .lead { font-size: 21px; line-height: 1.4; color: var(--cream); margin: 22px 0 0; max-width: 44ch; }
+    .stats10 { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: 1.05fr 1.25fr 1fr 1.4fr .6fr; gap: 0 16px; }
+    .stats10 li { margin: 0; border-top: 1px solid var(--line); }
+    .stats10 a { display: block; padding-top: 14px; color: var(--cream); text-decoration: none; }
+    .stats10 a:hover .big { color: var(--or); }
+    .stats10 .big { margin: 0; font-size: 56px; }
+    .stats10 a > span { display: block; margin-top: 8px; font-size: 13px; font-weight: 700; line-height: 1.3; color: var(--cream-dim); }
+    .meta10 { margin: 24px 0 0; font-size: 14px; font-weight: 700; color: var(--cream-dim); }
+    .meta10 b { color: var(--cream); }
+    .trailer video { background: #000; aspect-ratio: 9 / 16; }
+    @media (min-width: 861px) { .rest { align-self: start; } }
+    @media (min-width: 1101px) and (max-width: 1240px) { .stats10 .big { font-size: 44px; } }
+    @media (min-width: 861px) and (max-width: 1100px) { .stats10 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 16px; } .stats10 .big { font-size: 40px; } }
+    .nav a { position: relative; } .nav a::after { content: ""; position: absolute; inset: -4px -6px; }
+    .trailer figcaption { font-size: 13px; }
+
+    .ch { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 0 48px; padding: 56px 0; align-items: start; }
+    .ch + .ch { border-top: 1px solid var(--line); }
+    .ch.full { grid-template-columns: minmax(0, 1fr); }
+    .ch.full .hd { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+    .rail { position: sticky; top: 124px; }
+    .body { display: grid; gap: 28px; min-width: 0; }
+    .kick { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--or); }
+    .rail h2, .hd h2 { font-size: 28px; font-weight: 900; line-height: 1.15; margin: 0; border: 0; padding: 0; }
+    .hd .kick { margin: 0; }
+    .rail .one, .hd .one { margin: 18px 0 0; font-size: 16px; line-height: 1.5; }
+    .hd .one { margin: 0; color: var(--cream-dim); font-size: 15px; }
+    .big { display: block; margin: 20px 0 0; font-size: 56px; font-weight: 900; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .big i { font-style: normal; }
+    .big .from { color: var(--dim); }
+    .big .arr { color: var(--dim); font-size: .55em; vertical-align: .2em; margin: 0 .08em; }
+    .big .to { color: var(--red); }
+    .wk .big .to { color: var(--red-t); }
+    .big.w { font-size: 44px; }
+    .big small { font-size: .38em; letter-spacing: 0; color: var(--cream-dim); }
+    .lbl { display: block; margin-top: 8px; font-size: 14px; font-weight: 700; line-height: 1.35; color: var(--cream-dim); }
+    .specs { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 10px; }
+    .specs li { margin: 0; padding-top: 9px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 700; line-height: 1.35; color: var(--cream-dim); }
+    .specs b { display: block; font-size: 21px; font-weight: 900; line-height: 1.15; color: var(--cream); }
+    .specs.two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
+    .specs.two li.wide { grid-column: 1 / -1; }
+    .specs b.f { font-size: 16px; font-variant-numeric: tabular-nums; }
+    .plain { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 4px; }
+    .plain li { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.35; color: var(--cream-dim); }
+    .plain li::before { content: "· "; color: var(--or); }
+    .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .chips li { margin: 0; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--teal-soft); font-size: 13px; font-weight: 800; }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+    .pair.hp { grid-template-columns: 1fr .776fr; }
+    .pair.lp { grid-template-columns: 300px minmax(0, 1fr); gap: 28px; }
+    .sheet img { border-radius: 0; }
+
+    .chart { display: grid; gap: 9px; }
+    .ctitle { margin: 0 0 2px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--cream-dim); }
+    .hb, .bar-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; align-items: center; font-size: 14px; font-weight: 700; line-height: 1.2; color: var(--cream-dim); }
+    .hb small, .bar-row small { display: block; font-size: 12px; font-weight: 600; }
+    .tr { position: relative; display: flex; align-items: center; height: 28px; }
+    .tr.full { background: rgba(246, 226, 179, .06); border-radius: 3px; }
+    .sg { height: 100%; flex: 0 0 auto; display: flex; align-items: center; justify-content: flex-end; padding: 0 8px; background: var(--dim); color: #000; font-size: 13px; font-weight: 900; white-space: nowrap; overflow: hidden; }
+    .sg.l { justify-content: flex-start; }
+    .sg.r { background: var(--red); color: #fff; }
+    .sg.c { background: var(--cream); color: #000; }
+    .sg.rg { background: linear-gradient(90deg, var(--dim) 93.33%, rgba(216, 201, 164, .3) 93.33%); }
+    .sg:first-child { border-radius: 3px 0 0 3px; }
+    .sg, .val { font-style: normal; }
+    .val { margin-left: 8px; font-weight: 900; color: var(--cream); white-space: nowrap; }
+    .note { margin: 2px 0 0; font-size: 13px; color: var(--cream-dim); }
+    .axis { position: relative; height: 18px; white-space: nowrap; margin-left: 162px; font-size: 12px; font-weight: 700; color: var(--cream-dim); }
+    .axis span { position: absolute; transform: translateX(-50%); }
+    .axis span:first-child { transform: none; } .axis span:last-child { transform: translateX(-100%); }
+    .lim { position: absolute; top: -4px; bottom: -4px; right: 0; border-right: 2px dashed rgba(246, 226, 179, .45); }
+    .hb.vr { grid-template-columns: 170px minmax(0, 1fr) 210px; }
+    .vr .tv { font-size: 13px; font-weight: 700; line-height: 1.25; }
+    .vr .tv b { color: var(--cream); margin-right: 6px; }
+    .vr.pick > span:first-child { color: var(--cream); }
+    .vr-axis { margin-left: 182px; margin-right: 222px; }
+    .rng { position: absolute; top: 0; height: 100%; background: var(--dim); }
+    .pk { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1px; background: var(--cream); }
+    .lt { display: grid; gap: 8px; }
+    .lt-row { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 12px; align-items: center; font-size: 14px; font-weight: 700; line-height: 1.25; color: var(--cream-dim); }
+    .lt-row b { color: var(--cream); }
+    .lt-tr { position: relative; height: 26px; background: rgba(246, 226, 179, .06); border-radius: 3px; }
+    .lt-tr i { position: absolute; top: 3px; bottom: 3px; width: 1px; background: var(--cream); }
+    .lt-tr i.o { width: 0; border-left: 2px dashed var(--cream-dim); background: none; }
+    .lt-tr .cut { position: absolute; top: -6px; bottom: -6px; width: 0; border-left: 1px dashed rgba(246, 226, 179, .45); }
+    .lt-sh { position: relative; height: 18px; font-size: 12px; font-weight: 800; color: var(--cream-dim); }
+    .lt-sh span { position: absolute; top: 0; white-space: nowrap; overflow: hidden; padding-left: 4px; border-left: 1px solid rgba(246, 226, 179, .45); }
+    .lt-ax { position: relative; height: 16px; font-size: 12px; font-weight: 700; color: var(--cream-dim); }
+    .lt-ax span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+    .lt-ax span:first-child { transform: none; } .lt-ax span:last-child { transform: translateX(-100%); }
+    .dots svg { display: block; width: 100%; height: auto; }
+    .dots-k { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 13px; font-weight: 700; color: var(--cream-dim); }
+    .dots-k li { margin: 0; }
+    .dots-k b { color: var(--cream); }
+    .dots-k i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 1px; vertical-align: -1px; }
+    .units { display: flex; gap: 28px; align-items: flex-end; flex-wrap: wrap; }
+    .units svg { display: block; width: 235px; height: auto; }
+    .units p { margin: 6px 0 0; font-size: 13px; font-weight: 700; color: var(--cream-dim); }
+    .units b { color: var(--cream); }
+    .gantt { display: grid; gap: 6px; }
+    .gantt .bar-row { grid-template-columns: 220px minmax(0, 1fr); }
+    .gantt .tr { align-items: stretch; display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); height: 22px; background: rgba(246, 226, 179, .05); border-radius: 3px; }
+    .gantt .tr i { grid-row: 1; border-radius: 3px; background: var(--dim); }
+    .gantt .bar-row b { color: var(--cream); }
+    .gaxis { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); margin-left: 232px; font-size: 12px; font-weight: 700; color: var(--cream-dim); }
+    .gaxis span { white-space: nowrap; justify-self: start; }
+    .gaxis span:last-child { justify-self: end; }
+    .pipe { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .pipe li { position: relative; margin: 0; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--teal-soft); font-size: 13px; line-height: 1.35; color: var(--cream-dim); }
+    .pipe li b { display: block; font-size: 15px; color: var(--cream); }
+    .pipe li + li::before { content: "→"; position: absolute; left: -10px; top: 50%; transform: translate(-50%, -50%); color: var(--cream-dim); font-weight: 900; }
+    .stages { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 4px; counter-reset: s; }
+    .stages li { margin: 0; padding: 4px 0 4px 34px; position: relative; font-size: 14px; font-weight: 800; color: var(--cream-dim); }
+    .stages li::before { counter-increment: s; content: counter(s); position: absolute; left: 0; top: 3px; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--teal-soft); display: grid; place-items: center; font-size: 12px; color: var(--or); }
+    .stages li[aria-current="step"] { color: var(--cream); }
+    .stages li[aria-current="step"]::before { background: var(--or); border-color: var(--or); color: var(--teal-deep); }
+
+    .clips3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .vb { position: relative; }
+    .vb video { background: #000; aspect-ratio: var(--ar, 9 / 16); }
+    .pp { position: absolute; right: 8px; bottom: 8px; width: 40px; height: 40px; border-radius: 50%; border: 0; padding: 0; background: rgba(0, 0, 0, .62); color: var(--cream); display: grid; place-items: center; cursor: pointer; }
+    .pp::after { content: ""; position: absolute; inset: -6px; }
+    .pp:hover, .pp:focus-visible { background: var(--or); color: var(--teal-deep); }
+    .pp svg { width: 14px; height: 14px; fill: currentColor; }
+    .tag { position: absolute; top: 8px; padding: 3px 8px; border-radius: 4px; background: rgba(0, 0, 0, .72); color: var(--cream); font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; pointer-events: none; }
+    .dl { display: grid; grid-template-columns: minmax(0, 470px) minmax(0, 1fr); gap: 28px; align-items: start; }
+    .dl .chart + .chart { margin-top: 24px; }
+    .dl .hb { grid-template-columns: 1fr; gap: 4px; }
+    .dl .axis { margin-left: 0; }
+    .hs2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+    .hst { position: relative; height: 26px; margin-top: 8px; border-top: 2px solid var(--line); }
+    .hst span { position: absolute; top: -7px; width: 22px; height: 22px; margin-left: -1px; border-radius: 50%; background: var(--film); border: 1px solid var(--teal-soft); display: grid; place-items: center; font-size: 12px; font-weight: 900; color: var(--or); }
+    .hst span:first-child { margin-left: 0; }
+    .hst .now { position: absolute; top: -2px; left: 0; height: 2px; background: var(--or); width: 0; }
+    .hst span.on { background: var(--or); border-color: var(--or); color: #000; }
+    .cu { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 210px; gap: 0 20px; align-items: start; }
+    .cu .stages { margin: 0; }
+    .zoomrow { margin: 0 0 24px; }
+    .cu1 { display: grid; gap: 14px; max-width: 1100px; }
+    .lod2 { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 28px; align-items: start; }
+    .lod2 .hb, .dl .hb { grid-template-columns: 1fr; gap: 4px; }
+    .lod2 .axis, .dl .axis { margin-left: 0; }
+    .dist .tr svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .dist .nz { fill: rgba(246, 226, 179, .08); }
+    .dist .mb rect { fill: #f6e2b3; fill-opacity: .55; }
+    .dist .ma rect { fill: #f6e2b3; fill-opacity: .28; }
+    .dist .r150 { stroke: rgba(246, 226, 179, .6); stroke-width: 3; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
+    .dist .z0 { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 900; color: var(--red-t); }
+    .idx .ref { position: absolute; top: -4px; bottom: -4px; left: 83.33%; width: 0; border-left: 2px dashed rgba(246, 226, 179, .45); }
+    .lodr { display: grid; gap: 26px; }
+    .f1360 { max-width: 360px; }
+    .lod2 .hb.vr { grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px; }
+    .lod2 .hb.vr > .tr { grid-column: 1 / -1; grid-row: 2; }
+    .lod2 .vr .tv { grid-column: 2; grid-row: 1; margin: 0; text-align: right; font-size: 13px; }
+    .lod2 .vr-axis { margin: 0; }
+    .ffr { max-width: 560px; }
+    .vb.ptop .pp { top: 8px; bottom: auto; }
+    .k11 .fold .chart { margin: 14px 0 10px; }
+    .pipe.chain { display: flex; flex-wrap: wrap; gap: 4px 0; margin-top: 22px; }
+    .pipe.chain li { padding: 0; border: 0; font-size: 14px; font-weight: 800; color: var(--cream); white-space: nowrap; }
+    .pipe.chain li + li::before { content: "→"; position: static; transform: none; margin: 0 10px; color: var(--or); }
+    @media (min-width: 861px) and (max-width: 1180px) { .dl, .lod2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+    @media (max-width: 860px) { .dl, .lod2 { grid-template-columns: minmax(0, 1fr); } .lod2 > figure { max-width: 520px; } }
+
+    .ph9 { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 100%; aspect-ratio: var(--ar, 16 / 9);
+      border: 1px dashed rgba(246, 226, 179, .22); border-radius: 4px; color: var(--cream-dim); font-size: 14px; text-align: center; padding: 12px; }
+    .ph9 b { font-size: 16px; color: var(--cream-dim); }
+    .ph9 span { display: block; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--cream-dim); }
+    .credit-ph { display: inline-block; margin: 0; padding: 4px 10px; border: 1px dashed rgba(246, 226, 179, .3); border-radius: 4px; font-size: 14px; color: var(--cream-dim); }
+    .ph9.slot { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; aspect-ratio: auto; min-height: 64px; max-width: 720px; gap: 2px 14px; text-align: left; padding: 10px 16px; }
+    .k11 .fold { max-width: 70ch; margin-top: 0; }
+    .k11 .fold p { margin-top: 0; }
+    .k11 .fold .chips { margin-bottom: 14px; }
+    .post-img { display: block; }
+    .pt { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 48px; margin-bottom: 22px; }
+    .pt .big { margin: 0; }
+    .pt .plain { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 14px; max-width: 640px; }
+    .pt .plain-hd { margin: 0 0 4px; }
+    #post .credit-ph { margin-top: 14px; }
+    .tl { margin: 0; display: grid; grid-template-columns: 220px minmax(0, 1fr); max-width: 760px; }
+    .tl dt, .tl dd { margin: 0; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+    .tl dt { font-weight: 800; }
+    .tl dt a { color: var(--cream); text-decoration: none; display: inline-block; padding: 12px 0; margin: -12px 0; }
+    .tl dt a::after { content: " →"; color: var(--or); }
+    .tl dt a:hover { color: var(--or); }
+    .tl dd { color: var(--cream-dim); }
+    .crew { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
+    .crew li { margin: 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; font-weight: 800; line-height: 1.45; letter-spacing: .1em; text-transform: uppercase; color: var(--cream-dim); }
+    .crew b { display: block; margin-bottom: 6px; font-size: 20px; letter-spacing: 0; text-transform: none; color: var(--cream); }
+    .again { display: inline-flex; align-items: center; gap: 16px; min-height: 44px; margin-top: 32px; font-size: 18px; font-weight: 800; color: var(--cream); text-decoration: none; }
+    .k11 .again img { width: 90px; height: 160px; object-fit: cover; }
+    .again:hover { color: var(--or); }
+    .again-w { position: relative; display: block; margin-top: 32px; max-width: none; width: 100%; color: var(--cream); text-decoration: none; }
+    .k11 .again-w img { width: 100%; height: auto; display: block; }
+    .again-w span { position: absolute; left: 20px; bottom: 18px; min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; background: rgba(0,0,0,.6); font-size: 20px; font-weight: 800; }
+    .again-w:hover span { color: var(--or); }
+    .fr2 { display: flex; gap: 0 32px; align-items: flex-start; }
+    .fr2 .big { margin: 0; }
+    .end { padding-bottom: 40px; }
+    #post .fold { margin-top: 14px; }
+    .k11 .fold { border: 1px solid var(--wood); background: rgba(216, 201, 164, .06); }
+    .k11 .fold summary { display: flex; align-items: center; gap: 10px; padding: 12px 0; }
+    .k11 .fold summary::before { width: 26px; height: 26px; line-height: 26px; text-align: center; border-radius: 50%; background: var(--wood); color: #10181a; flex: none; }
+    .k11 .fold summary::after { content: "show"; margin-left: auto; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--wood); }
+    .k11 .fold[open] summary::after { content: "hide"; }
+    .k11 .fold summary:hover { color: #fff; }
+    @media (min-width: 1101px) { .top h1 { font-size: 124px; } .top .lead { font-size: 23px; } }
+
+    @media (max-width: 860px) {
+      html { scroll-padding-top: 64px; }
+      .site-header { position: static; }
+      .toc { top: 0; }
+      .toc a { min-height: 44px; }
+      .top { grid-template-columns: 1fr; grid-template-areas: "head" "vid" "rest"; padding: 20px 0 40px; }
+      .top h1 { font-size: 54px; }
+      .top .lead { font-size: 18px; }
+      .trailer { margin-top: 20px; }
+      .trailer video { width: auto; max-width: 100%; height: 470px; margin: 0 auto; }
+      .trailer figcaption { text-align: center; }
+      .stats10 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; margin-top: 24px; }
+      .stats10 li { padding-bottom: 14px; }
+      .stats10 li:last-child { grid-column: 1 / -1; }
+      .stats10 .big { font-size: 40px; }
+      .ch { display: flex; flex-direction: column; padding: 44px 0; }
+      .rail { display: contents; }
+      .body { order: 1; margin-top: 22px; }
+      .rail > .specs, .rail > .stages, .rail > .chips, .rail > .plain { order: 2; margin-top: 22px; }
+      .rail h2, .hd h2 { font-size: 25px; }
+      .big { font-size: 48px; margin-top: 14px; }
+      .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
+      .specs b { font-size: 19px; }
+      .clips3 { gap: 6px; }
+      .clips3 figcaption { font-size: 12px; }
+      #c04 .rail > .specs { order: 0; }
+      .clips3 .pp, .cu .pp { width: 32px; height: 32px; right: 4px; bottom: 4px; }
+      .cu { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 10px; }
+      .cu .stages { grid-column: 1 / -1; margin-top: 18px; }
+      .pair, .pair.hp, .pair.lp, .dl { grid-template-columns: 1fr; }
+      .big.w { font-size: 42px; }
+      .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
+      .pipe { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .pipe li + li::before { content: none; }
+      .post-img img { height: auto; }
+      .toc ul { padding: 4px 20px; }
+      .tl { grid-template-columns: 124px minmax(0, 1fr); }
+      .tl dd { font-size: 14px; }
+      .crew { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
+      .hb.vr { grid-template-columns: 150px minmax(0, 1fr); }
+      .vr .tv { grid-column: 2; margin-top: -4px; font-size: 12px; }
+      .vr-axis { margin-left: 162px; margin-right: 0; }
+    }
+    @media (max-width: 560px) {
+      .head .crumbs { display: none; }
+      .top { grid-template-columns: 150px minmax(0, 1fr); grid-template-areas: "head head" "vid rest"; gap: 0 16px; padding-bottom: 32px; }
+      .trailer, .rest { margin-top: 22px; }
+      .trailer video { width: 150px; height: auto; }
+      .trailer figcaption { text-align: left; font-size: 12px; }
+      .stats10 { grid-template-columns: 1fr; margin-top: 0; gap: 0; }
+      .stats10 li { padding-bottom: 0; }
+      .stats10 li:last-child { grid-column: auto; }
+      .stats10 a { padding: 5px 0 7px; }
+      .stats10 .big { font-size: 26px; }
+      .stats10 a > span { margin-top: 1px; font-size: 12px; }
+      .meta10 { margin-top: 12px; font-size: 12px; }
+      .hb, .dl .hb, .bar-row { grid-template-columns: 104px minmax(0, 1fr); gap: 8px; font-size: 13px; }
+      .axis, .dl .axis { margin-left: 112px; }
+      .hb.vr { grid-template-columns: 104px minmax(0, 1fr); }
+      .vr-axis { margin-left: 112px; }
+      .gantt .bar-row { grid-template-columns: 118px minmax(0, 1fr); gap: 8px; font-size: 12px; }
+      .gaxis { margin-left: 126px; }
+      .lt-row { grid-template-columns: 1fr; gap: 4px; font-size: 13px; }
+      .cu { gap: 0 6px; }
+      .hst span, .hst span:first-child { width: 9px; height: 9px; top: -5.5px; margin-left: -4.5px; font-size: 0; }
+      .k11 .again img { width: 68px; height: 120px; }
+      .stats10 .big small { font-size: 12px; }
+      .gaxis span:nth-child(2) { visibility: hidden; }
+      .k11 .fold .hb { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+      .k11 .fold .axis { margin-left: 0; }
+      .lt-tr i { width: 1px; margin-left: 0; }
+      .units { flex-wrap: nowrap; gap: 16px; }
+      .units > div:first-child svg { width: 190px; }
+      .dl .hb, .lod2 .hb { grid-template-columns: 1fr; gap: 4px; }
+      .dl .axis, .lod2 .axis { margin-left: 0; }
+    }
+    @media (max-width: 860px) { .specs li.wide { grid-column: 1 / -1; } .plain { display: flex; flex-wrap: wrap; gap: 2px 14px; } }
+
+    .dfg { margin: 0; }
+    .df { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: 18px; }
+    .dfs { position: relative; grid-row: 1; grid-column: var(--c); display: flex; flex-direction: column; gap: 5px; padding: 9px 9px 10px; border: 1px solid var(--teal-soft); border-radius: 6px; }
+    .dfs:not(:first-child)::before { content: "→"; position: absolute; left: -15px; top: 14px; color: var(--or); font-weight: 900; font-size: 14px; }
+    .dft { font-size: 13px; font-weight: 900; line-height: 1.2; color: var(--cream); }
+    .df .ca, .df .lv, .df .nu, .dfc .ca, .dfc .lv { display: block; padding: 2px 6px; border-radius: 3px; font-size: 12px; font-weight: 800; line-height: 1.3; }
+    .ca { background: var(--cream-dim); color: #000; }
+    .lv { border: 1px dashed var(--or); color: var(--or); padding: 1px 5px !important; }
+    .df .nu { padding: 0; color: var(--cream-dim); font-weight: 700; }
+    .lk { grid-row: 2; grid-column: var(--c); position: relative; height: 30px; }
+    .lk::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 2px dashed #b8a4f0; }
+    .lk span { position: absolute; right: calc(50% + 7px); top: 7px; font-size: 11px; font-weight: 800; color: #b8a4f0; white-space: nowrap; }
+    .lk2 span { display: none; }
+    .fence { grid-row: 3; grid-column: 1 / -1; padding: 10px 14px 12px; border: 2px solid #b8a4f0; border-radius: 6px; background: rgba(140, 112, 220, .16); }
+    .fence p { margin: 0; max-width: none; }
+    .fz-t { font-size: 15px; font-weight: 900; color: #cfc0ff; }
+    .fz-s { margin-top: 2px !important; font-size: 13px; line-height: 1.4; color: var(--cream-dim); }
+    .fz-n { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+    .fz-n li { margin: 0; padding: 2px 8px; border-radius: 3px; background: rgba(184, 164, 240, .22); border: 1px solid rgba(184, 164, 240, .55); font-size: 12px; font-weight: 800; color: var(--cream); }
+    .fz-k { margin-top: 8px !important; font-size: 13px; font-weight: 700; color: var(--cream-dim); }
+    .fz-k b { color: var(--cream); font-size: 15px; }
+    .fz-c { margin-top: 3px !important; font-size: 12px; color: var(--cream-dim); }
+    .dfc { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 10px !important; font-size: 12px !important; }
+    .dfc a { font-size: 14px; font-weight: 800; display: inline-block; padding: 6px 0; }
+    .dfc a::after { content: " →"; }
+    .cook { max-width: 560px; }
+    .band { display: flex; align-items: flex-start; gap: 20px; }
+    .band > a { flex: 0 0 auto; max-width: 100%; }
+    .k11 .band img { width: 466px; max-width: 100%; height: auto; }
+    .band figcaption { margin: 0; max-width: 34ch; }
+    .band figcaption b { display: block; margin-bottom: 4px; color: var(--or); font-size: 16px; }
+    @media (max-width: 640px) { .band { flex-direction: column; gap: 0; } .band figcaption { margin-top: 8px; } }
+    .cook .hb { grid-template-columns: 80px minmax(0, 1fr); }
+    .cook .tr { height: 22px; }
+    .cook .axis { margin-left: 92px; }
+    @media (max-width: 640px) {
+      .df { display: flex; flex-direction: column; gap: 18px; }
+      .dfs { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 5px 6px; padding: 7px 9px; }
+      .dfs .dft { flex: 0 0 100%; }
+      .dfs:not(:first-child)::before { content: "↓"; left: 14px; top: -18px; }
+      .df .nu { padding: 2px 0; }
+      .lk { order: 5; height: 22px; margin: -18px 0; }
+      .lk::before { left: 24px; }
+      .lk span { left: 34px; right: auto; top: 3px; }
+      .lk2 { display: none; }
+      .fence { order: 6; margin-left: 12px; }
+      .df > .dfs:nth-of-type(n+5) { order: 7; }
+      .cook .hb { grid-template-columns: 64px minmax(0, 1fr); }
+      .cook .axis { margin-left: 72px; }
+    }
+      .music-credit { margin: 14px 0 0; font-size: 14px; color: var(--cream-dim); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/"><img src="/images/avatar.png" width="36" height="36" alt=""><span>MikkiDu</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="/work/" aria-current="page">Work</a>
+        <a href="/assets/">Assets</a>
+        <a href="/#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Sections">
+    <ul>
+      <li><a href="#film">Film</a></li>
+      <li><a href="#c01">Map → city</a></li>
+      <li><a href="#house">Close-up</a></li>
+      <li><a href="#c02">Splitter</a></li>
+      <li><a href="#c03">Heights</a></li>
+      <li><a href="#c04">LOD</a></li>
+      <li><a href="#c05">DLSS</a></li>
+      <li><a href="#c06">Scene</a></li>
+      <li><a href="#figures">Figures</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#post">Post</a></li>
+      <li><a href="#team">Team</a></li>
+    </ul>
+  </nav>
+
+  <main class="k11">
+      <div class="cw">
+        <div class="top" id="top">
+          <div class="head">
+            <p class="crumbs"><a href="/work/">Work</a> / City Code</p>
+            <h1>City Code</h1>
+            <p class="sub">Blood on the Asphalt. New Orleans</p>
+            <p class="lead">A 31-second vertical noir trailer for a browser detective game. I built the procedural OpenStreetMap city, effects, scene, render and the final assembly.</p>
+          </div>
+          <figure class="trailer">
+            <video src="/videos/kod/case/citycode_final_en_720.mp4" poster="/videos/kod/case/citycode_final_en_poster.jpg" width="720" height="1280" controls muted playsinline preload="metadata" aria-label="The final trailer, English version, 9:16, 31 seconds"></video>
+            <figcaption>The final film, English version.</figcaption>
+          </figure>
+          <div class="rest">
+            <ul class="stats10" aria-label="In numbers">
+              <li><a href="#c02"><b class="big">2040</b><span>houses in frame</span></a></li>
+              <li><a href="#c04"><b class="big">8.7<i class="arr">→</i><i class="to">3.4</i></b><span>million polygons in a test frame, with LOD</span></a></li>
+              <li><a href="#c05"><b class="big">11×</b><span>less noise at 16 samples, DLSS 4.5</span></a></li>
+              <li><a href="#c04"><b class="big">7.65<small> / 8 GB</small></b><span>VRAM peak, 64 spp full-film test</span></a></li>
+              <li><a href="#process"><b class="big">19</b><span>days, team of 5</span></a></li>
+            </ul>
+            <p class="meta10"><b>749</b> frames on a laptop · Houdini 21 (Solaris) · Karma XPU · Python · C++ for wiring DLSS</p>
+          </div>
+        </div>
+      </div>
+
+    <div class="cw">
+        <section id="film" class="ch full" style="padding-top: 8px" aria-labelledby="film-title">
+          <div class="hd">
+            <h2 id="film-title">One flight, hidden cuts</h2>
+          </div>
+          <div class="clips3">
+            <figure class="clip"><div class="vb"><video data-src="/videos/kod/case/smoke_room_to_noir.mp4" poster="/videos/kod/case/smoke_room_to_noir.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="Smoke turns the warm room into the noir office"></video></div><figcaption>Smoke: warm room → noir. Room: Aziz</figcaption></figure>
+            <figure class="clip"><div class="vb"><video data-src="/videos/kod/case/map_grow.mp4" poster="/videos/kod/case/map_grow.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="Houses rise from the paper map"></video></div><figcaption>Houses rise from the paper map.</figcaption></figure>
+            <figure class="clip"><div class="vb"><video data-src="/videos/kod/case/city_flight.mp4" poster="/videos/kod/case/city_flight.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="The flight over the French Quarter at night"></video></div><figcaption>French Quarter flight. Camera: Vlad</figcaption></figure>
+          </div>
+        </section>
+
+        <section id="c01" class="ch" aria-labelledby="c01-title">
+          <div class="rail">
+            <span class="kick">01</span>
+            <h2 id="c01-title">The map becomes the city</h2>
+            <p class="big">8<small> cm</small></p><span class="lbl">mean error, 55 houses</span>
+            <ul class="facts specs"><li><b>1:1036</b>scale</li><li><b>8°</b>rotation</li><li><b>1 speed</b>camera across the seam</li></ul>
+          </div>
+          <div class="body">
+            <figure><a href="/images/kod/case/kod10_match_cut.jpg"><picture><source media="(max-width: 560px)" srcset="/images/kod/case/kod10_match_cut_m.jpg" width="1088" height="964"><img src="/images/kod/case/kod10_match_cut.jpg" width="1636" height="964" alt="The last map frame, the first city frame and their 50 % overlay" loading="lazy"></picture></a></figure>
+          </div>
+        </section>
+
+      <section id="house" class="ch full" aria-labelledby="house-title">
+        <div class="hd"><h2 id="house-title">One house up close</h2></div>
+        <div class="cu1">
+          <figure class="clip"><div class="vb"><video data-src="/videos/kod/case/house_stages_gl_vs_karma.mp4" poster="/videos/kod/case/house_stages_gl_vs_karma.jpg" width="1440" height="758" muted loop playsinline preload="none" aria-label="One house grows from the printed map plan to the full house, OpenGL on the left, Karma XPU on the right, same static camera" style="--ar: 1440 / 758"></video></div></figure>
+          <figure><img src="/images/kod/case/house_stages_karma_strip.jpg" width="1920" height="357" alt="Six stages in Karma: plan on the map, block, roof, chimneys and balconies, windows and doors, full house" loading="lazy"></figure>
+        </div>
+      </section>
+
+      <section id="c02" class="ch" aria-labelledby="c02-title">
+        <div class="rail">
+          <span class="kick">02</span>
+          <h2 id="c02-title">A building too big for the asset becomes a row of small houses</h2>
+          <p class="big">2040</p><span class="lbl">houses in frame</span>
+          <ul class="facts specs"><li><b>150 → 1231</b>complex OSM buildings → parts, whole district (1493)</li><li><b>9 m</b>facade strips, cuts at corners</li><li><b>41 %</b>blank wall, as in the old quarter</li><li><b>~6.7 s</b>per house, 3.8 h for the district</li></ul>
+        </div>
+        <div class="body">
+          <figure><a href="/images/kod/case/kod28_split_map.jpg"><picture><source media="(max-width: 560px)" srcset="/images/kod/case/kod28_split_map_m.jpg" width="1000" height="2015"><img src="/images/kod/case/kod28_split_map.jpg" width="1598" height="794" alt="Four OpenStreetMap buildings the house asset could not build, each before and after the split: Upper Pontalba, large with courtyards, into 32 houses; a courtyard building into 7; a concave one into 5; a large one into 6. Red lines are blank walls where houses touch" loading="lazy"></picture></a><figcaption>On the OpenStreetMap plan: one building each, before and after. Red: blank walls where houses touch.</figcaption></figure>
+          <div class="chart why" role="img" aria-label="Why buildings were split: the house asset's roof breaks on big, concave or courtyard plans, so the house comes out wrong. Of the 150 split buildings, one can have several reasons: concave 105, large 65, courtyard 27, roof failed 20">
+            <p class="ctitle">Why the asset broke: its roof fails on big, concave and courtyard plans</p>
+            <div class="hb"><span>concave</span><span class="tr full"><i class="sg" style="width: 70%"></i><b class="val">105</b></span></div>
+            <div class="hb"><span>large</span><span class="tr full"><i class="sg" style="width: 43.33%"></i><b class="val">65</b></span></div>
+            <div class="hb"><span>courtyard</span><span class="tr full"><i class="sg" style="width: 18%"></i><b class="val">27</b></span></div>
+            <div class="hb"><span>roof failed</span><span class="tr full"><i class="sg" style="width: 13.33%"></i><b class="val">20</b></span></div>
+            <p class="note">Of 150 split buildings; one can have several reasons.</p>
+          </div>
+          <figure><a href="/images/kod/case/kod31_pontalba_now.jpg"><picture><source media="(max-width: 560px)" srcset="/images/kod/case/kod31_pontalba_now_m.jpg" width="700" height="348"><img src="/images/kod/case/kod31_pontalba_now.jpg" width="1200" height="348" alt="Upper Pontalba from the street: one block before; now a row of 32 houses as the film has them, with different heights and rooftop additions" loading="lazy"></picture></a><figcaption>Upper Pontalba. Now: each of the film's houses in its own colour.</figcaption></figure>
+          <div class="pair">
+            <figure><a href="/images/kod/case/kod31_cabildo_now.jpg"><picture><source media="(max-width: 560px)" srcset="/images/kod/case/kod31_cabildo_now_m.jpg" width="1200" height="808"><img src="/images/kod/case/kod31_cabildo_now.jpg" width="1200" height="808" alt="Cabildo Alley courtyard building: one house before; now 17 houses as the film has them, neighbouring houses in different colours" loading="lazy"></picture></a><figcaption>Cabildo Alley courtyard.</figcaption></figure>
+            <figure class="sheet"><a href="/images/kod/case/kod12_labs_vs_ours.jpg"><picture><source media="(max-width: 560px)" srcset="/images/kod/case/kod12_labs_vs_ours_m.jpg" width="1068" height="533"><img src="/images/kod/case/kod12_labs_vs_ours.jpg" width="1068" height="533" alt="Upper Pontalba at one scale. Crossed out: the ready-made SideFX Labs tool cut it into 127 square lots, the inner ones with no street. Ticked: our splitter cut it into 32 houses, kept" loading="lazy"></picture></a><figcaption>Rejected: Labs lots.</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+        <section id="c03" class="ch" aria-labelledby="c03-title">
+          <div class="rail">
+            <span class="kick">03</span>
+            <h2 id="c03-title">Not one height for all: ±1 floor and rooftop additions</h2>
+            <p class="big">531<small> / 106</small></p><span class="lbl">houses one floor lower / higher</span>
+            <ul class="facts specs two"><li class="wide"><b class="f">n = clamp(1 + ⌊(S − 60) / 90⌋, 1, 8)</b>chimneys; S = roof area, m²</li><li><b>105</b>rooftop additions, 5 %</li><li><b>sidewalk</b>street lamps: on the sidewalk only, clear of walls</li><li><b>90° / 180°</b>far city: our district, turned</li></ul>
+          </div>
+          <div class="body">
+
+            <figure><a href="/images/kod/case/kod32_annex_final.jpg"><picture><source media="(max-width: 560px)" srcset="/images/kod/case/kod32_annex_final_m.jpg" width="700" height="1591"><img src="/images/kod/case/kod32_annex_final.jpg" width="1932" height="480" alt="Three houses from the final city seen from above, each with one kind of rooftop addition: an attic room, a raised section, a superstructure" loading="lazy"></picture></a><figcaption>Rooftop additions in their final form, one house per type. They break up roofs that would otherwise repeat.</figcaption></figure>
+          </div>
+        </section>
+
+        <section id="c04" class="ch" aria-labelledby="c04-title">
+          <div class="rail">
+            <span class="kick">04</span>
+            <h2 id="c04-title">LOD: a whole district on an 8 GB card</h2>
+
+            <p class="big"><span class="from">8.7</span><span class="arr">→</span><span class="to">3.4</span><small> M</small></p><span class="lbl">polygons in one test frame: LOD by screen size against every house at L1</span>
+            <ul class="facts specs"><li><b>½</b>the RAM and VRAM, 1.8× faster (OpenGL, first test map)</li><li><b>~128 M</b>polygons, &gt;30 GB VRAM without culling: never fits</li><li><b>150 m</b>route LOD in the flight: near houses full from first view, kept</li></ul>
+          </div>
+          <div class="body">
+            <figure><a href="/images/kod/case/kod29_lod_test.jpg"><picture><source media="(max-width: 560px)" srcset="/images/kod/case/kod29_lod_test_m.jpg" width="1000" height="750"><img src="/images/kod/case/kod29_lod_test.jpg" width="1626" height="1220" alt="The same OpenGL test frame twice: every house at full L1 detail, 8.7 million polygons, and LOD by screen size, 3.4 million. The two pictures look the same" loading="lazy"></picture></a><figcaption>Same frame, same look: 2.6× fewer polygons. OpenGL test on our first map, before the French Quarter.</figcaption></figure>
+            <div class="lod2">
+              <div class="lodr">
+                <div class="chart" role="img" aria-label="VRAM and render time per route-LOD radius try, one frame at 16 samples, full resolution, of 8 GB: 100 m 5.6 GB and 120 m 6.0 GB, rejected for the look; 150 m with all near houses full 7.57 GB at 155 seconds, the GPU did 12 percent of the samples; 150 m picked, 6.7 GB at 47 to 56 seconds">
+                  <p class="ctitle">Radius tries: VRAM, one frame, 16 spp</p>
+                  <div class="hb vr"><span>100 / 120 m</span><span class="tr full"><i class="sg rg" style="width: 75%">5.6–6.0</i><i class="lim"></i></span><span class="tv">rejected on look</span></div>
+                  <div class="hb vr"><span>150 m, all near houses full</span><span class="tr full"><i class="sg" style="width: 94.63%">7.57</i><i class="lim"></i></span><span class="tv"><b>155 s</b>GPU did 12 % of samples</span></div>
+                  <div class="hb vr pick"><span>150 m</span><span class="tr full"><i class="sg c" style="width: 83.75%">6.7</i><i class="lim"></i></span><span class="tv"><b>47–56 s</b>picked</span></div>
+                  <div class="axis vr-axis"><span style="left: 0">0</span><span style="left: 100%">8 GB</span></div>
+                </div>
+              </div>
+            <div class="ffr">
+              <div class="chart" role="img" aria-label="A different test, the full-film run v027c at 64 samples: VRAM 6.2 to 6.8 GB in the film parts, one peak of 7.65 of 8 GB">
+                <p class="ctitle">Separate test: full-film run, 64 spp</p>
+                <div class="hb"><span>film parts<small>6.2–6.8 GB; peak 7.65 of 8, once</small></span><span class="tr full"><i class="rng" style="left: 77.5%; width: 7.5%"></i><i class="pk" style="left: 95.63%"></i><i class="lim"></i></span></div>
+              </div>
+            </div>
+            </div>
+            <details class="fold">
+              <summary>Route LOD in the film: near houses never swap</summary>
+              <figure class="clip" style="max-width: 440px"><div class="vb"><video data-src="/videos/kod/case/flight_near_route_lod.mp4" poster="/videos/kod/case/flight_near_route_lod.jpg" width="720" height="720" muted loop playsinline preload="none" aria-label="Karma, the film's flight at half speed, lower part of the frame: the near houses keep full detail all the way, nothing swaps" style="--ar: 720 / 720"></video></div><figcaption>Karma, the film's flight, half speed: near houses keep full detail.</figcaption></figure>
+              <figure class="f1360"><a href="/images/kod/case/kod16_lod_1360.jpg"><img src="/images/kod/case/kod16_lod_1360.jpg" width="604" height="530" alt="Near houses before and with route LOD, frame 1360" loading="lazy"></a><figcaption>Frame 1360: before and with route LOD.</figcaption></figure>
+            </details>
+          </div>
+        </section>
+
+        <section id="c05" class="ch" aria-labelledby="c05-title">
+          <div class="rail">
+            <span class="kick">05</span>
+            <h2 id="c05-title">DLSS 4.5 in an offline render: clean frames from 16 samples</h2>
+            <p class="big">11×</p><span class="lbl">fewer noise specks at 16 samples: 23.8 k → 2.1 k per frame; raw 64 samples still has 20.1 k</span>
+            <p class="one">DLSS is made for games. I wired its Ray Reconstruction into offline Karma renders myself: a C++ DLL and Python (exr-dlss).</p>
+            <p class="note">In the film: room, map and flight at 16 samples + DLSS. The alley was re-rendered at 64 + DLSS: on screen within 1 % of 16 + DLSS.</p>
+          </div>
+          <div class="body">
+            <figure><a href="/images/kod/case/kod26_dlss_noise.jpg"><picture><source media="(max-width: 560px)" srcset="/images/kod/case/kod26_dlss_noise_m.jpg" width="1000" height="2762"><img src="/images/kod/case/kod26_dlss_noise.jpg" width="2487" height="966" alt="Alley frame 1625 and two crops at 200 percent, each four ways: raw render at 16 and at 64 samples is full of white specks; with DLSS 4.5 both are clean, and 16 samples looks like 64" loading="lazy"></picture></a><figcaption>Frame 1625, two crops at 200 %: raw 64 samples is still speckled; DLSS at 16 is clean.</figcaption></figure>
+            <figure class="clip"><div class="vb"><video data-src="/videos/kod/case/dlss_wall_zoom.mp4" poster="/videos/kod/case/dlss_wall_zoom.jpg" width="1088" height="540" muted loop playsinline preload="none" aria-label="The same crop of the alley wall, two times enlarged: OIDN leaves blotches, DLSS does not" style="--ar: 1088 / 540"></video><span class="tag" style="left: 8px">16 spp + DLSS RR</span><span class="tag" style="left: calc(50.4% + 8px)">64 spp + OIDN</span></div><figcaption>×2 crop: OIDN leaves blotches.</figcaption></figure>
+            <div class="dl">
+              <figure class="clip"><div class="vb"><video data-src="/videos/kod/case/dlss_alley_pair.mp4" poster="/videos/kod/case/dlss_alley_pair.jpg" width="1084" height="960" muted loop playsinline preload="none" aria-label="Alley frames 1470 to 1477, forward and back: 16 samples with DLSS Ray Reconstruction on the left, 64 samples with OIDN on the right" style="--ar: 1084 / 960"></video><span class="tag" style="left: 8px">16 spp + DLSS</span><span class="tag" style="left: calc(50.2% + 8px)">64 spp + OIDN</span></div><figcaption>Alley 1470–1477.</figcaption></figure>
+              <div>
+
+                <ol class="pipe chain" aria-label="exr-dlss pipeline: Karma EXR with albedo, normals, depth, camera and jitter; Python rebuilds motion vectors from depth and matrices; my C++ DLL drives the NVIDIA NGX SDK through windowless D3D12; DLSS Ray Reconstruction turns 16 spp into a clean frame"><li>Karma EXR</li><li>Python</li><li>C++ DLL</li><li>DLSS RR</li></ol>
+              </div>
+            </div>
+            <details class="fold">
+              <summary>How it works</summary>
+              <p>DLSS is made for games and has no ready path for offline rendering. I wired it up programmatically: my own C++ DLL that drives the NVIDIA NGX SDK directly through windowless D3D12, plus a Python script that prepares the frames. I set up Karma's render output to give DLSS Ray Reconstruction everything it needs: albedo, normals, depth, specular albedo, and the camera matrices and pixel jitter for every frame. I rebuilt motion vectors from depth and the matrices, and checked their sign and the jitter sign with numeric self-tests.</p>
+              <div class="chart" role="img" aria-label="Batched test, the same 16 samples with DLSS, alley frames: about 31 seconds per frame with one Karma process per frame, 12.6 to 13 seconds batched; not used for the final">
+                <p class="ctitle">Batched test, same 16 spp + RR, s per frame</p>
+                <div class="hb"><span>one process per frame</span><span class="tr"><i class="sg" style="width: 77.5%">~31</i></span></div>
+                <div class="hb"><span>batched</span><span class="tr"><i class="sg l" style="width: 32.5%">12.6–13</i></span></div>
+                <div class="axis"><span style="left: 0">0</span><span style="left: 50%">20</span><span style="left: 100%">40 s</span></div>
+                <p class="note">Not used for the final: a batch kept its first frame's light mix.</p>
+              </div>
+              <p class="note">A separate test on whole frames (alley 1462–1477), not the clip above: 16 spp + RR and 64 spp + OIDN differ by 0.8–1.3 of 255; frame-to-frame change in a crop is 10.4 vs 10.9.</p>
+            </details>
+          </div>
+        </section>
+    </div>
+
+    <div class="wk">
+      <div class="cw">
+      <section id="c06" class="ch" aria-labelledby="c06-title">
+        <div class="rail">
+          <span class="kick">06</span>
+          <h2 id="c06-title">Opens in under a second, builds a frame in 1.4–3.9 s</h2>
+          <p class="big w">1.62<small> GB</small></p><span class="lbl">cache data the master scene reads (16 Nov audit, 1,268 files, at least); heavy data from caches, light logic live</span>
+
+          <ul class="facts specs"><li><b>5,043</b>house files at the end, one per house and level, 5.0 GB; renders from frozen copies of this master, one per part</li><li><b>16</b>labelled boxes: 6 render passes, 4 shared blocks, edit table, shots, sky, alley dressing, agent tools</li><li><b>0.005 px</b>pin-track error in AE / Nuke</li></ul>
+        </div>
+        <div class="body">
+          <figure class="dfg">
+            <div class="df">
+              <div class="dfs" style="--c: 1"><b class="dft">Caches on disk</b><span class="ca">1.62 GB · 1,268 files</span><span class="ca">1,175 house files</span><span class="ca">room: teammate's .usdz</span></div>
+              <div class="dfs" style="--c: 2"><b class="dft">SOP nets</b><span class="lv">map houses grow</span><span class="lv">house LOD by camera</span><span class="lv">far city</span></div>
+              <div class="dfs" style="--c: 3"><b class="dft">Shared blocks</b><span class="ca">room, city, lamps</span><span class="nu">fetched into passes</span></div>
+              <div class="dfs" style="--c: 4"><b class="dft">6 passes</b><span class="lv">lights, materials from Python</span></div>
+              <div class="lk" style="--c: 3"><span>AGENT_IN_ ↓ ↑ AGENT_OUT_</span></div>
+              <div class="lk lk2" style="--c: 4"><span>AGENT_IN_ ↓ ↑ AGENT_OUT_</span></div>
+              <div class="fence">
+                <p class="fz-t">Agent tools, do not touch</p>
+                <p class="fz-s">Fenced in its own violet box, marked do-not-touch: 8 subnets, each joined to the chain by a violet AGENT_IN_ / AGENT_OUT_ null pair with a comment.</p>
+                <ul class="fz-n" aria-label="The 8 agent subnets"><li>room</li><li>checks</li><li>house_materials</li><li>beam_files</li><li>desk_noir_rig</li><li>lamps_city_general</li><li>lamps_city_alley</li><li>city_looks</li></ul>
+                <p class="fz-k"><b>0 of 17</b> Python nodes outside · <b>7 of 8</b> Python LOPs re-cook every frame, 10–500 ms</p>
+                <p class="fz-c">Outside the box: 8 Python expressions (EDIT table, moon heading); the 16 link fetch nodes are plain grey.</p>
+              </div>
+              <div class="dfs" style="--c: 5"><b class="dft">EDIT table</b><span class="lv">shot, pass, camera per frame</span></div>
+              <div class="dfs" style="--c: 6"><b class="dft">edit_preview</b><span class="nu">Karma XPU settings</span></div>
+              <div class="dfs" style="--c: 7"><b class="dft">Render</b><span class="nu">one husk per frame</span></div>
+            </div>
+            <figcaption class="dfc"><span class="ca">from cache</span><span class="lv">live each frame</span><a href="/images/kod/case/master_architecture.png">Full diagram</a></figcaption>
+          </figure>
+          <div class="chart cook" role="img" aria-label="Stage cook per frame, without the render, median: room 2.0 seconds, noir 1.9, map 3.4, city 3.9, alley 1.4. Hip load 0.7 to 0.84 seconds">
+            <p class="ctitle">Stage cook per frame, no render, median</p>
+            <div class="hb"><span>room</span><span class="tr"><i class="sg" style="width: 50%">2.0</i></span></div>
+            <div class="hb"><span>noir</span><span class="tr"><i class="sg" style="width: 47.5%">1.9</i></span></div>
+            <div class="hb"><span>map</span><span class="tr"><i class="sg" style="width: 85%">3.4</i></span></div>
+            <div class="hb"><span>city</span><span class="tr"><i class="sg" style="width: 97.5%">3.9</i></span></div>
+            <div class="hb"><span>alley</span><span class="tr"><i class="sg" style="width: 35%">1.4</i></span></div>
+            <div class="hb"><span>hip load</span><span class="tr"><i class="sg c" style="width: 21%"></i><b class="val">0.7–0.84</b></span></div>
+            <div class="axis"><span style="left: 0">0</span><span style="left: 50%">2</span><span style="left: 100%">4 s</span></div>
+          </div>
+          <figure class="sheet"><a href="/images/kod/case/kod24_nodetree.jpg"><picture><source media="(max-width: 560px)" srcset="/images/kod/case/kod24_nodetree_m.jpg" width="1000" height="2183"><img src="/images/kod/case/kod24_nodetree.jpg" width="1712" height="1960" alt="The whole /obj/Stage_Out network of the film hip with an English label on each of its 16 boxes: six render passes, four shared blocks, the edit table, shots, sky, alley dressing, and the agent's box in violet along the bottom. Frame B marks the agent box, shown below. Enlarged crop A: the city_alley pass, where the shared blocks come in through fetch nodes and the chain leaves at a violet AGENT_IN_ null and comes back at AGENT_OUT_" loading="lazy"></picture></a><figcaption>/obj/Stage_Out, the film hip: 16 labelled boxes, the agent's box in violet.</figcaption></figure>
+          <figure class="band"><a href="/images/kod/case/kod24_agent_band.jpg"><img src="/images/kod/case/kod24_agent_band.jpg" width="466" height="478" alt="The violet agent box, marked Agent tools, do not touch, at full size: its 8 pairs, each a fetch node F_AGENT_IN_ over one AGENT_TOOLS_ subnet: room, checks, house_materials, beam_files, desk_noir_rig, lamps_city_general, lamps_city_alley, city_looks" loading="lazy"></a><figcaption><b>B · Agent tools: 8 fenced pairs</b>Each F_AGENT_IN_ fetch feeds one AGENT_TOOLS_ subnet, all inside the violet do-not-touch box. Pairs cut from the band at full size, two per row.</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="figures" class="ch" aria-labelledby="figures-title">
+        <div class="rail">
+          <h2 id="figures-title">Cardboard figures</h2>
+          <p class="one">Comic-book figures printed on boards, turned to face the approach camera.</p>
+          <ul class="facts specs"><li><b>3 mm</b>boards cut as geometry, white die-cut edge</li></ul>
+        </div>
+        <div class="body">
+
+        </div>
+      </section>
+
+      <section id="process" class="ch" aria-labelledby="process-title">
+        <div class="rail">
+          <h2 id="process-title">From cubes to final</h2>
+          <p class="big">302</p><span class="lbl">master-scene hip files</span>
+          <ul class="facts specs"><li><b>361</b>frame cube flipbook, 45–55 s</li></ul>
+        </div>
+        <div class="body">
+          <figure><a href="/images/kod/case/kod07_storyboard_blocking_final.jpg"><img src="/images/kod/case/kod07_storyboard_blocking_final.jpg" width="1456" height="853" alt="The detective's desk three times: storyboard render, grey blocking, final noir frame" loading="lazy"></a></figure>
+          <div class="gantt" role="img" aria-label="Timeline, 28 October to 16 November, the final film render">
+            <div class="gaxis"><span style="grid-column: 1 / 5">28 Oct</span><span style="grid-column: 5 / 12">1 Nov</span><span style="grid-column: 12 / 19">8 Nov</span><span style="grid-column: 19 / 21; text-align: right">16 Nov</span></div>
+            <div class="bar-row"><span><b>Storyboard,</b> cubes</span><span class="tr"><i style="grid-column: 1 / 3"></i></span></div>
+            <div class="bar-row"><span><b>Smoke → noir,</b> houses grow</span><span class="tr"><i style="grid-column: 6 / 9"></i></span></div>
+            <div class="bar-row"><span><b>City</b> from OSM</span><span class="tr"><i style="grid-column: 9 / 11"></i></span></div>
+            <div class="bar-row"><span><b>Master scene</b></span><span class="tr"><i style="grid-column: 10 / 14"></i></span></div>
+            <div class="bar-row"><span><b>Night renders,</b> LOD</span><span class="tr"><i style="grid-column: 15 / 18"></i></span></div>
+            <div class="bar-row"><span><b>DLSS,</b> DoF, ACES, figures</span><span class="tr"><i style="grid-column: 18 / 20"></i></span></div>
+            <div class="bar-row"><span><b>Frame check,</b> final, post</span><span class="tr"><i style="grid-column: 20 / 21"></i></span></div>
+          </div>
+          <p class="note">Then, 17 Nov – 4 Dec: city relight, rain, titles and pins, the final film.</p>
+
+        </div>
+      </section>
+
+        <section id="tools" class="ch" aria-labelledby="tools-title">
+          <div class="rail">
+            <h2 id="tools-title">Tools</h2>
+            <p class="big">5</p><span class="lbl">built along the way</span>
+          </div>
+          <div class="body">
+            <dl class="tl">
+              <dt><a href="#c05">exr-dlss</a></dt><dd>DLSS on Karma renders · <a href="#c05">see 05</a></dd>
+              <dt><a href="#c02">House splitter</a></dt><dd>complex blocks into houses · <a href="#c02">see 02</a></dd>
+              <dt><a href="#c06">Comp export</a></dt><dd>cameras and pin tracks to AE, Nuke · <a href="#c06">see 06</a></dd>
+              <dt>Blood simulation</dt><dd>runs into the title letters</dd>
+              <dt>Post in Python</dt><dd>grade, ACES, rain, titles and pins, assembly, frame checks</dd>
+            </dl>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="cw">
+      <section id="post" class="ch full" aria-labelledby="post-title">
+        <div class="hd"><h2 id="post-title">Grey city, finished in our own Python post</h2></div>
+        <div class="pt">
+          <div class="fr2"><div><p class="big w">749</p><span class="lbl">frames, 31.2 s</span></div><div><p class="big w">5</p><span class="lbl">stages from the render to the film</span></div></div>
+          <ul class="facts plain"><li>rain</li><li>red route thread</li><li>titles and pins</li><li>one shared red</li><li>call-to-action button</li><li>logo, music edit</li></ul>
+        </div>
+        <figure><a class="post-img" href="/images/kod/case/kod27_post_flight.jpg"><picture><source media="(max-width: 560px)" srcset="/images/kod/case/kod27_post_flight_m.jpg" width="1000" height="1179"><img src="/images/kod/case/kod27_post_flight.jpg" width="2184" height="768" alt="One flight frame through five stages: the raw Karma render at 16 samples, the same after DLSS 4.5, the noir grade, rain, and the final film frame with the title and the red route thread. Insets show the street at full size: specks in the raw frame, clean after DLSS" loading="lazy"></picture></a><figcaption>Flight, frame 1400.</figcaption></figure>
+        <figure><a class="post-img" href="/images/kod/case/kod27_post_alley.jpg"><picture><source media="(max-width: 560px)" srcset="/images/kod/case/kod27_post_alley_m.jpg" width="1000" height="1772"><img src="/images/kod/case/kod27_post_alley.jpg" width="1746" height="768" alt="One alley frame from above through four stages: the raw Karma render at 64 samples, DLSS 4.5 then the noir grade, the blood title, and the final film frame with rain. Insets show the figures at full size" loading="lazy"></picture></a><figcaption>Alley from above, frame 1690. The order is always render, DLSS, then the grade.</figcaption></figure>
+      </section>
+
+        <section id="team" class="ch full end" aria-labelledby="team-title">
+          <div class="hd"><h2 id="team-title">Team</h2></div>
+          <ul class="crew">
+            <li><b><a href="https://www.instagram.com/vgo.cg/" rel="noopener" target="_blank">Vladimir</a></b>art director: look, storyboard, approval</li>
+            <li><b>Aziz</b>room model, warm and noir</li>
+            <li><b>Vlad</b>camera, one-shot flight</li>
+            <li><b>Alexey (me)</b>city, effects, scene, render, final assembly</li>
+            <li><b><a href="https://www.instagram.com/arskvsh_cg/" rel="noopener" target="_blank">Arseniy Koveshnikov</a></b>post on the team version (After Effects); his title timing, red and end card shaped the final</li>
+          </ul>
+          <p class="music-credit">Royalty free music from <a href="https://www.FesliyanStudios.com" rel="noopener" target="_blank">https://www.FesliyanStudios.com</a></p>
+          <a class="again-w" href="#top"><img src="/images/kod/case/end_final.jpg" width="1080" height="472" alt="The end card in the rain: the City Code logo and the button Start the investigation" loading="lazy"><span>▶ Watch again</span></a>
+        </section>
+    </div>
+  </main>
+
+  <footer class="wrap footer">
+    <p>© 2026 MikkiDu · <a href="mailto:mikkidu.support@gmail.com">mikkidu.support@gmail.com</a> · Font: Nunito (<a href="/fonts/OFL.txt">SIL Open Font License 1.1</a>)</p>
+  </footer>
+  <script>
+    (() => {
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const RUNS = [52,33,32,27,26,22,21,19,18,17,17,16,16,15,12,12,12,11,11,11,10,10,10,10,10,10,9,9,9,9,9,9,8,8,8,8,8,8,8,8,7,7,7,7,7,7,7,7,7,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,2,2,2];
+      const WHOLE = 1081, PIN = new Set([2, 9]);
+      const dots = document.getElementById('dots');
+      const seq = Array(WHOLE).fill(0); seq.push(-1);
+      RUNS.forEach((n, i) => { for (let k = 0; k < n; k++) seq.push(PIN.has(i) ? 2 : 1); seq.push(-1); });
+      const fill = ['rgba(216,201,164,.3)', 'rgba(246,226,179,.75)', '#d83057'];
+      let lastW = 0;
+      const draw = () => {
+        const w = dots ? dots.clientWidth : 0; if (!w || w === lastW) return;
+        const p = w < 500 ? 5 : 7, d = p - (w < 500 ? 1 : 2), cols = Math.floor((w + p - d) / p), rows = Math.ceil(seq.length / cols);
+        let r = '';
+        seq.forEach((c, i) => { if (c >= 0) r += `<rect x="${(i % cols) * p}" y="${Math.floor(i / cols) * p}" width="${d}" height="${d}" fill="${fill[c]}"/>`; });
+        dots.innerHTML = `<svg viewBox="0 0 ${cols * p - (p - d)} ${rows * p - (p - d)}" style="max-width:${cols * p - (p - d)}px" aria-hidden="true">${r}</svg>`;
+      };
+      draw(); addEventListener('resize', draw);
+
+      const icon = p => p ? '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"/></svg>'
+                          : '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 1.5h3.2v11H2.5zM8.3 1.5h3.2v11H8.3z"/></svg>';
+      const vids = [...document.querySelectorAll('video[data-src]')];
+      const load = v => { if (!v.getAttribute('src')) { v.src = v.dataset.src; } };
+      const go = v => { if (still && !v.dataset.asked) return; if (v.dataset.hold) return; load(v); const p = v.play(); if (p) p.catch(() => {}); };
+      vids.forEach(v => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'pp';
+        const sync = () => { const paused = v.paused; b.innerHTML = icon(paused); b.setAttribute('aria-label', paused ? 'Play loop' : 'Pause loop'); };
+        b.addEventListener('click', () => { if (v.paused) { v.dataset.asked = '1'; delete v.dataset.hold; go(v); } else { v.dataset.hold = '1'; v.pause(); } });
+        v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
+        v.parentNode.appendChild(b);
+      });
+      if (!('IntersectionObserver' in window)) { vids.forEach(go); }
+      else {
+        const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? go(e.target) : e.target.pause()), { rootMargin: '200px 0px' });
+        vids.forEach(v => io.observe(v));
+      }
+
+      const hv = document.getElementById('hs-v'); if (hv) { const lis = [...document.querySelectorAll('#hs-list li')], tks = [...document.querySelectorAll('#hs-t span')], now = document.querySelector('#hs-t .now');
+      const starts = lis.map(li => +li.dataset.f);
+      const tick = () => {
+        const f = Math.min(155, Math.floor(hv.currentTime * 24));
+        let k = 0; starts.forEach((s, i) => { if (f >= s) k = i; });
+        lis.forEach((li, i) => i === k ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current'));
+        tks.forEach((t, i) => t.classList.toggle('on', i === k));
+        now.style.width = (f / 155 * 100).toFixed(1) + '%';
+      };
+      const loop = () => { tick(); if (!hv.paused) (hv.requestVideoFrameCallback ? hv.requestVideoFrameCallback(loop) : requestAnimationFrame(loop)); };
+      hv.addEventListener('play', loop); hv.addEventListener('seeked', tick); }
+
+      const links = new Map([...document.querySelectorAll('.toc a')].map(a => [a.getAttribute('href').slice(1), a]));
+      const strip = document.querySelector('.toc ul');
+      const secs = [...links.keys()].map(id => document.getElementById(id)).filter(Boolean);
+      let cur;
+      const mark = id => {
+        if (id === cur) return; cur = id;
+        links.forEach(a => a.removeAttribute('aria-current'));
+        const a = links.get(id); if (!a) return;
+        a.setAttribute('aria-current', 'true');
+        const l = a.offsetLeft - (strip.clientWidth - a.offsetWidth) / 2;
+        strip.scrollTo({ left: Math.max(0, l), behavior: still ? 'auto' : 'smooth' });
+      };
+      let queued = false;
+      const pick = () => {
+        queued = false;
+        const y = Math.min(innerHeight * .45, 400);
+        let id = null;
+        secs.forEach(s => { if (s.getBoundingClientRect().top <= y) id = s.id; });
+        if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) id = 'team';
+        mark(id);
+      };
+      const ask = () => { if (!queued) { queued = true; requestAnimationFrame(pick); } };
+      addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); pick();
+    })();
+  </script>
+</body>
+</html>
